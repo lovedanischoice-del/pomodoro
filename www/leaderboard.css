@@ -183,7 +183,6 @@
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 16px;
     transition: all 0.2s ease;
-    animation: lbItemIn 0.4s ease both;
 }
 
 .lb-item:nth-child(1) {

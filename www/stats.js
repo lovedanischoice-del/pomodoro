@@ -406,10 +406,8 @@ function initNavigation() {
             });
 
             targetView.style.display = 'block';
+            targetView.classList.add('active');
             window.scrollTo({ top: 0, behavior: 'instant' });
-            setTimeout(() => {
-                targetView.classList.add('active');
-            }, 10);
 
             if (targetViewId === 'statsView' && window.statsManager) {
                 window.statsManager.updateStats();

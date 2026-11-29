@@ -19,7 +19,6 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
-    animation: bannerFadeIn 0.5s ease;
 }
 
 /* Stats ?�이지?�서???�단 ?�백 ?�이 */
