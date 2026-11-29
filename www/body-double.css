@@ -12,6 +12,10 @@
     min-height: 40px;
 }
 
+#bodyDoubleContainer:empty {
+    display: none;
+}
+
 .avatar-row {
     display: flex;
     flex-direction: row;

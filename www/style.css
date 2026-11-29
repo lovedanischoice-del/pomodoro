@@ -884,41 +884,110 @@ body.is-native .content {
 
 /* 반응형 */
 @media (max-width: 480px) {
+    body {
+        padding: 10px 12px 72px;
+        align-items: center;
+    }
+
     .content {
-        padding: 24px 18px 22px;
+        padding: 20px 16px 18px;
     }
 
-    .background-timer {
-        width: 220px;
-        height: 220px;
+    #timerView .content {
+        padding: 16px 16px 14px;
     }
 
-    .time-main {
-        font-size: 50px;
+    #timerView header {
+        margin-bottom: 8px;
     }
 
-    .controls {
-        flex-wrap: wrap;
-        gap: 10px;
+    #timerView .timer-display {
+        margin: 6px 0 10px;
     }
 
-    .controls .btn-primary {
-        flex: 1 1 100%;
+    #timerView .background-timer {
+        width: clamp(164px, 27dvh, 212px);
+        height: clamp(164px, 27dvh, 212px);
+        margin: 0 auto 8px;
     }
 
-    .controls .btn-secondary,
-    .controls .btn-schedule {
-        flex: 1 1 calc(50% - 6px);
-        padding: 13px 12px;
+    #timerView .time-main {
+        font-size: clamp(40px, 6.8dvh, 52px);
+    }
+
+    #timerView .time-sub {
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    #timerView .controls {
+        flex-wrap: nowrap;
+        gap: 8px;
+        margin: 10px 0 12px;
+    }
+
+    #timerView .controls .btn-primary {
+        flex: 1.65 1 0;
+        padding: 12px 12px;
         font-size: 14px;
+        white-space: nowrap;
     }
 
-    .settings-hint {
-        padding: 14px 52px 0;
+    #timerView .controls .btn-secondary,
+    #timerView .controls .btn-schedule {
+        flex: 1 1 0;
+        padding: 12px 8px;
+        font-size: 13px;
+        white-space: nowrap;
     }
 
-    .volume-control {
-        max-width: 148px;
+    #timerView .pomodoro-counter-wrap {
+        margin-bottom: 8px;
+    }
+
+    #timerView .pomodoro-counter {
+        font-size: 18px;
+        min-height: 22px;
+    }
+
+    #timerView .xp-bar-wrap {
+        margin: 0 auto 24px;
+    }
+
+    #timerView .settings-hint {
+        padding: 14px 50px 0;
+    }
+
+    #timerView .settings-hint p {
+        margin-bottom: 8px;
+    }
+
+    #timerView .sound-controls {
+        padding-bottom: 2px;
+    }
+
+    #timerView .volume-control {
+        max-width: 144px;
+    }
+
+    #timerView .rabbit-fab-wrap {
+        bottom: 12px;
+        right: 12px;
+    }
+
+    #timerView .rabbit-fab-tip {
+        bottom: 48px;
+    }
+
+    #timerView .penguin-buddy {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+    }
+
+    .bottom-nav {
+        height: 62px;
+        padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
     }
 }
 

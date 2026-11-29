@@ -438,37 +438,37 @@
 .controls {
     display: flex;
     flex-wrap: nowrap;
-    gap: 10px !important;
-    margin: 28px 0 36px !important;
+    gap: 10px;
+    margin: 18px 0 20px;
     /* 위아래 균등한 여백 */
     align-items: stretch;
 }
 
-/* START 버튼?� ?�게, RESET?� ?�당?? ?�약 버튼?� ?�체??*/
+/* START 버튼은 크게, RESET은 적당히, 예약 버튼은 자체폭 */
 .controls .btn-primary {
     flex: 2 1 120px;
 }
 
 .controls .btn-secondary {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .controls .btn-schedule {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    white-space: nowrap !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 6px !important;
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
 }
 
 .controls .btn-schedule:hover {
-    background: rgba(255, 255, 255, 0.1) !important;
-    color: var(--text-primary) !important;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
     transform: translateY(-2px);
 }

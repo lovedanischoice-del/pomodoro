@@ -5,8 +5,7 @@
 .view {
     display: none;
     width: 100%;
-    min-height: calc(100vh - 80px);
-    padding-bottom: 80px;
+    padding-bottom: 0;
 }
 
 .view.active {
