@@ -87,10 +87,14 @@ class LeaderboardManager {
         const sortField = fieldMap[period] || 'weeklyMinutes';
 
         try {
-            const snapshot = await window.db.collection('leaderboard')
+            const queryPromise = window.db.collection('leaderboard')
                 .orderBy(sortField, 'desc')
                 .limit(50)
                 .get();
+            const timeoutPromise = new Promise((_, reject) =>
+                setTimeout(() => reject(new Error('leaderboard-timeout')), 4000)
+            );
+            const snapshot = await Promise.race([queryPromise, timeoutPromise]);
 
             this.leaderboardData = [];
             snapshot.forEach(doc => {
@@ -139,6 +143,12 @@ class LeaderboardManager {
 
     renderLoadingState() {
         const list = document.getElementById('leaderboardList');
+        if (!window.auth?.currentUser) {
+            const myRankEl = document.getElementById('myRankValue');
+            const myTimeEl = document.getElementById('myRankTime');
+            if (myRankEl) myRankEl.textContent = '-';
+            if (myTimeEl) myTimeEl.textContent = '로그인 필요';
+        }
         if (!list) return;
         list.innerHTML = `
             <div class="lb-loading">
@@ -148,31 +158,64 @@ class LeaderboardManager {
         `;
     }
 
-    renderErrorState(error) {
+    getLocalMinutesByPeriod(period) {
+        const sm = window.statsManager;
+        if (!sm || !Array.isArray(sm.sessions)) return 0;
+        if (period === 'weekly') return this.getWeeklyTotal(sm);
+        if (period === 'monthly') return this.getMonthlyTotal(sm);
+        return Math.round(
+            sm.sessions
+                .filter(s => s.type === 'work')
+                .reduce((sum, s) => sum + (s.duration || 0), 0)
+        );
+    }
+
+    renderLocalFallback(reasonText) {
         const list = document.getElementById('leaderboardList');
+        const myRankEl = document.getElementById('myRankValue');
+        const myTimeEl = document.getElementById('myRankTime');
+        const myStreakEl = document.getElementById('myRankStreak');
+        const myRankNameEl = document.getElementById('myRankName');
+        const periodLabels = { weekly: '주간', monthly: '월간', alltime: '누적' };
+        const periodLabel = periodLabels[this.currentPeriod] || '주간';
+        const localMinutes = this.getLocalMinutesByPeriod(this.currentPeriod);
+        const localStreak = window.statsManager?.getStreak?.() || 0;
+
+        if (myRankEl) myRankEl.textContent = 'MY';
+        if (myTimeEl) myTimeEl.textContent = this.formatTime(localMinutes);
+        if (myStreakEl) myStreakEl.textContent = localStreak ? `🔥 ${localStreak}일 연속` : '로컬 저장 모드';
+        if (myRankNameEl) myRankNameEl.textContent = window.auth?.currentUser?.displayName || '내 집중 기록';
         if (!list) return;
 
-        const isPermission = error && error.code === 'permission-denied';
         list.innerHTML = `
-            <div class="lb-empty">
-                <div class="lb-empty-icon">${isPermission ? '🔒' : '⚠️'}</div>
-                <p class="lb-empty-title">${isPermission ? '로그인이 필요해요' : '데이터 로드 실패'}</p>
-                <p class="lb-empty-desc">${isPermission ? '구글 로그인 후 리더보드를 확인하세요' : '잠시 후 다시 시도해주세요'}</p>
-                ${!isPermission ? `<button class="lb-retry-btn" onclick="leaderboardManager.fetchLeaderboard(leaderboardManager.currentPeriod)">다시 시도</button>` : ''}
+            <div class="lb-item lb-item-me">
+                <div class="lb-rank"><span class="lb-rank-num">1</span></div>
+                <div class="lb-avatar">
+                    <div class="lb-avatar-initials">나</div>
+                </div>
+                <div class="lb-info">
+                    <div class="lb-name">내 기기 기록 <span class="lb-me-badge">로컬</span></div>
+                    <div class="lb-streak">${localStreak ? `🔥 ${localStreak}일 연속` : `${periodLabel} 집중 집계`}</div>
+                </div>
+                <div class="lb-time">${this.formatTime(localMinutes)}</div>
+            </div>
+            <div class="lb-empty" style="padding: 20px 16px;">
+                <p class="lb-empty-title">로컬 기록 모드로 동작 중</p>
+                <p class="lb-empty-desc">${reasonText}</p>
             </div>
         `;
     }
 
+    renderErrorState(error) {
+        const isPermission = error && error.code === 'permission-denied';
+        const reason = isPermission
+            ? '로그인하지 않아도 내 집중 기록은 기기에 안전하게 저장됩니다.'
+            : '오프라인이거나 클라우드 순위 서버가 준비 중일 때는 기기 로컬 기록을 표시합니다.';
+        this.renderLocalFallback(reason);
+    }
+
     showOfflineMessage() {
-        const list = document.getElementById('leaderboardList');
-        if (!list) return;
-        list.innerHTML = `
-            <div class="lb-empty">
-                <div class="lb-empty-icon">🔌</div>
-                <p class="lb-empty-title">오프라인 모드</p>
-                <p class="lb-empty-desc">인터넷 연결이 필요합니다</p>
-            </div>
-        `;
+        this.renderLocalFallback('오프라인 상태에서도 내 기기 집중 기록을 바로 확인할 수 있습니다.');
     }
 
     renderLeaderboard(period) {
@@ -209,6 +252,14 @@ class LeaderboardManager {
         const myRankNameEl = document.getElementById('myRankName');
         const myRankAvatarContainerEl = document.getElementById('myRankAvatarContainer');
 
+        const escapeLbHtml = (str) => String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        const safePhotoUrl = (url) => (typeof url === 'string' && /^https?:\/\//i.test(url.trim())) ? escapeLbHtml(url.trim()) : '';
+
         if (myRankEl) {
             if (!currentUserUid) {
                 myRankEl.textContent = '-';
@@ -223,10 +274,11 @@ class LeaderboardManager {
 
                 if (myRankNameEl) myRankNameEl.textContent = myData.displayName || '내 순위';
                 if (myRankAvatarContainerEl) {
-                    if (myData.photoURL) {
-                        myRankAvatarContainerEl.innerHTML = `<img src="${myData.photoURL}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+                    const myPhoto = safePhotoUrl(myData.photoURL);
+                    if (myPhoto) {
+                        myRankAvatarContainerEl.innerHTML = `<img src="${myPhoto}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
                     } else {
-                        const initial = (myData.displayName || '?').charAt(0).toUpperCase();
+                        const initial = escapeLbHtml((myData.displayName || '?').charAt(0).toUpperCase());
                         myRankAvatarContainerEl.innerHTML = `<div style="width: 100%; height: 100%; border-radius: 50%; background: #6366f1; color: white; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold;">${initial}</div>`;
                     }
                 }
@@ -237,10 +289,11 @@ class LeaderboardManager {
 
                 if (myRankNameEl) myRankNameEl.textContent = window.auth?.currentUser?.displayName || '내 순위';
                 if (myRankAvatarContainerEl && window.auth?.currentUser) {
-                    if (window.auth.currentUser.photoURL) {
-                        myRankAvatarContainerEl.innerHTML = `<img src="${window.auth.currentUser.photoURL}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+                    const userPhoto = safePhotoUrl(window.auth.currentUser.photoURL);
+                    if (userPhoto) {
+                        myRankAvatarContainerEl.innerHTML = `<img src="${userPhoto}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
                     } else {
-                        const initial = (window.auth.currentUser.displayName || '?').charAt(0).toUpperCase();
+                        const initial = escapeLbHtml((window.auth.currentUser.displayName || '?').charAt(0).toUpperCase());
                         myRankAvatarContainerEl.innerHTML = `<div style="width: 100%; height: 100%; border-radius: 50%; background: #6366f1; color: white; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold;">${initial}</div>`;
                     }
                 }
@@ -254,7 +307,9 @@ class LeaderboardManager {
             const medal = this.getMedalEmoji(rank);
             const rankStyle = this.getRankStyle(rank);
             const minutes = this.getFieldByPeriod(item, period);
-            const initials = (item.displayName || '?').charAt(0).toUpperCase();
+            const safeName = escapeLbHtml(item.displayName || '익명');
+            const initials = escapeLbHtml((item.displayName || '?').charAt(0).toUpperCase());
+            const safePhoto = safePhotoUrl(item.photoURL);
 
             return `
                 <div class="lb-item ${rankStyle} ${isMe ? 'lb-item-me' : ''}">
@@ -262,15 +317,15 @@ class LeaderboardManager {
                         ${medal ? `<span class="lb-medal">${medal}</span>` : `<span class="lb-rank-num">${rank}</span>`}
                     </div>
                     <div class="lb-avatar">
-                        ${item.photoURL
-                    ? `<img src="${item.photoURL}" alt="${item.displayName}" class="lb-avatar-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+                        ${safePhoto
+                    ? `<img src="${safePhoto}" alt="${safeName}" class="lb-avatar-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
                     : ''
                 }
-                        <div class="lb-avatar-initials" style="${item.photoURL ? 'display:none' : ''}">${initials}</div>
+                        <div class="lb-avatar-initials" style="${safePhoto ? 'display:none' : ''}">${initials}</div>
                     </div>
                     <div class="lb-info">
                         <div class="lb-name">
-                            ${item.displayName || '익명'}
+                            ${safeName}
                             ${isMe ? '<span class="lb-me-badge">나</span>' : ''}
                         </div>
                         <div class="lb-streak">${item.streak ? `🔥 ${item.streak}일` : ''}</div>

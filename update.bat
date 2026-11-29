@@ -6,7 +6,7 @@ echo ========================================
 echo.
 
 REM 1. 빌드 없이 바로 동기화 (www 폴더 내용을 복사)
-echo [1/3] Capacitor 동기화 중... (www -> Android)
+echo [1/3] Capacitor 동기화 중... (www to Android)
 call npx cap sync android
 if errorlevel 1 (
     echo.

@@ -76,11 +76,15 @@ const volumeSlider = document.getElementById('volumeSlider');
 // Chime Bell Sound Function
 function playChimeBell() {
     try {
+        const settings = JSON.parse(localStorage.getItem('settings') || '{}');
+        if (settings.notificationSound === false) {
+            return;
+        }
+
         // Get selected chime from settings
         let soundFile = 'sounds/bells/freesounds123-bell-sound-370341.mp3'; // default: 청명한 벨
 
         if (window.SOUND_CONFIG) {
-            const settings = JSON.parse(localStorage.getItem('settings') || '{}');
             const bellId = settings.bellId || 'bell3';
             const sound = window.SOUND_CONFIG.bells.find(s => s.id === bellId);
             if (sound) soundFile = sound.file;
@@ -260,7 +264,18 @@ function switchMode() {
             if (typeof startStretchMission === 'function') {
                 startStretchMission(() => {
                     if (typeof show1MinTaste === 'function') {
-                        show1MinTaste((started) => started ? _finishSwitchMode() : _finishSwitchModeCore());
+                        show1MinTaste((started) => {
+                            if (started) {
+                                // 1분 맛보기 시작: 1분 미니 워크 세션으로 즉시 진입
+                                isWorkMode = true;
+                                isLongRest = false;
+                                timeLeft = 60;
+                                _finishSwitchModeCore();
+                                if (!isRunning) _startTimerNow();
+                            } else {
+                                _finishSwitchMode();
+                            }
+                        });
                     } else {
                         _finishSwitchMode();
                     }
@@ -480,8 +495,17 @@ function _startTimerNow() {
         if (rfab) rfab.classList.remove('hidden');
         // 🐧 펭귄 → 집중 모드
         if (window.penguinBuddy) window.penguinBuddy.startWork();
-        // 👨‍👩‍👦 바디더블 상태 업데이트
-        if (window.updateBodyDoubleStatus) window.updateBodyDoubleStatus('focusing');
+        // 👨‍👩‍👦 바디더블 자동 참여 및 상태 업데이트
+        const _bdSettings = JSON.parse(localStorage.getItem('settings') || '{}');
+        if (_bdSettings.autoJoinBodyDouble !== false && window.joinBodyDoubleSession && (!window.penguinBuddy || !window.penguinBuddy.isJoined)) {
+            window.joinBodyDoubleSession();
+            if (window.penguinBuddy) {
+                window.penguinBuddy.isJoined = true;
+                window.penguinBuddy.el?.classList.add('penguin-joined');
+            }
+        } else if (window.updateBodyDoubleStatus) {
+            window.updateBodyDoubleStatus('focusing');
+        }
         // 🌊 창문 효과 — 집중 시작 시 BGM에 맞는 파티클 활성화 (설정 ON일 때만)
         if (window.CozyParticles) {
             const _s = JSON.parse(localStorage.getItem('settings') || '{}');
@@ -521,7 +545,7 @@ function toggleTimer() {
     } else {
         // 🎯 기능3: 워크 모드 시작 시 마이크로 액션 팝업
         const _settings = JSON.parse(localStorage.getItem('settings') || '{}');
-        const _showMicro = _settings.showMicroAction !== false; // 기본값 true
+        const _showMicro = _settings.microAction !== undefined ? _settings.microAction !== false : _settings.showMicroAction !== false; // 기본값 true
         if (isWorkMode && _showMicro && typeof showMicroActionPopup === 'function') {
             showMicroActionPopup(() => {
                 _startTimerNow();

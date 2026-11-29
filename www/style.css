@@ -2,11 +2,13 @@
    Bbangmodoro - Premium Neon Design
    ======================================== */
 
-/* 폰트 임포트 */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;500;700;800&display=swap');
+/* 폰트는 index.html에서 단일 로드 (Outfit + Pretendard Variable) */
 
 /* CSS 변수 */
 :root {
+    --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-display: 'Outfit', 'Pretendard Variable', 'Pretendard', sans-serif;
+
     /* 다크 테마 색상 */
     --bg-primary: #1a1d2e;
     --bg-secondary: #252836;
@@ -30,10 +32,10 @@
     --accent-rest: #4ecdc4;
     --accent-glow: rgba(255, 107, 107, 0.5);
 
-    /* 텍스트 색상 */
+    /* 텍스트 색상 (WCAG AA 4.5:1+ 준수) */
     --text-primary: #ffffff;
-    --text-secondary: #a0a3bd;
-    --text-muted: #6e7191;
+    --text-secondary: #c4c8de;
+    --text-muted: #a5abc4;
 
     /* 기타 */
     --border-radius: 24px;
@@ -324,15 +326,18 @@ body[data-theme="pool"] ::placeholder {
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans);
     background: var(--bg-primary);
     color: var(--text-primary);
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 16px 16px 88px;
     overflow-x: hidden;
+    word-break: keep-all;
+    overflow-wrap: break-word;
 
     /* 드래그 및 텍스트 선택 방지 (앱처럼 동작되도록) */
     -webkit-user-select: none;
@@ -412,23 +417,23 @@ body.timer-rest::before {
 .content {
     background: var(--bg-card);
     border-radius: var(--border-radius);
-    padding: 40px 30px;
+    padding: 28px 28px 26px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(10px);
 }
 
 /* 헤더 */
 header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 18px;
 }
 
 .logo {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-display);
     font-size: 24px;
     font-weight: 700;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     letter-spacing: -0.5px;
 }
 
@@ -454,16 +459,16 @@ header {
 /* 타이머 디스플레이 */
 .timer-display {
     position: relative;
-    margin: 40px 0;
+    margin: 18px 0 22px;
     text-align: center;
 }
 
 /* 네온 원형 타이머 */
 .background-timer {
     position: relative;
-    width: 280px;
-    height: 280px;
-    margin: 0 auto 30px;
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 14px;
 }
 
 .background-timer svg {
@@ -498,27 +503,28 @@ header {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-family: 'Outfit', sans-serif;
-    font-size: 64px;
+    font-family: var(--font-display);
+    font-size: 58px;
     font-weight: 800;
-    letter-spacing: -2px;
+    letter-spacing: -1.5px;
+    font-variant-numeric: tabular-nums;
     text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
 }
 
 .time-sub {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--text-secondary);
     letter-spacing: 2px;
     text-transform: uppercase;
-    margin-top: 10px;
+    margin-top: 6px;
 }
 
 /* 버튼 컨테이너 */
 .controls {
     display: flex;
-    gap: 16px;
-    margin-bottom: 40px;
+    gap: 12px;
+    margin-bottom: 22px;
 }
 
 /* 버튼 공통 스타일 */
@@ -531,7 +537,7 @@ button {
     font-weight: 600;
     cursor: pointer;
     transition: var(--transition);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     letter-spacing: 0.5px;
 }
 
@@ -601,7 +607,7 @@ button {
     border-radius: 12px;
     color: var(--text-primary);
     font-size: 14px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     transition: var(--transition);
 }
 
@@ -620,6 +626,7 @@ button {
 
 #addTodoBtn,
 #addTodoBtnTasks {
+    flex: 0 0 48px;
     width: 48px;
     height: 48px;
     padding: 0;
@@ -738,15 +745,16 @@ button {
 /* 푸터 */
 .settings-hint {
     text-align: center;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 16px 56px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .settings-hint p {
     font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 16px;
-    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    letter-spacing: 0.6px;
+    font-variant-numeric: tabular-nums;
 }
 
 /* 볼륨 및 하단 요소 중앙 정렬 수정 */
@@ -754,9 +762,9 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 12px;
     position: relative;
-    padding-bottom: 20px;
+    padding-bottom: 10px;
 }
 
 .sound-indicator {
@@ -798,14 +806,16 @@ button {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    width: 200px;
+    width: 100%;
+    max-width: 176px;
 }
 
 .volume-control span {
-    font-size: 11px;
-    color: var(--text-muted);
+    font-size: 12px;
+    color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
+    flex-shrink: 0;
 }
 
 #volumeSlider {
@@ -875,24 +885,40 @@ body.is-native .content {
 /* 반응형 */
 @media (max-width: 480px) {
     .content {
-        padding: 30px 20px;
+        padding: 24px 18px 22px;
     }
 
     .background-timer {
-        width: 240px;
-        height: 240px;
+        width: 220px;
+        height: 220px;
     }
 
     .time-main {
-        font-size: 52px;
+        font-size: 50px;
     }
 
     .controls {
-        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
-    button {
-        width: 100%;
+    .controls .btn-primary {
+        flex: 1 1 100%;
+    }
+
+    .controls .btn-secondary,
+    .controls .btn-schedule {
+        flex: 1 1 calc(50% - 6px);
+        padding: 13px 12px;
+        font-size: 14px;
+    }
+
+    .settings-hint {
+        padding: 14px 52px 0;
+    }
+
+    .volume-control {
+        max-width: 148px;
     }
 }
 
@@ -900,8 +926,7 @@ body.is-native .content {
 .view {
     display: none;
     width: 100%;
-    padding-bottom: 80px;
-    /* 네비게이션 바 공간 확보 */
+    padding-bottom: 16px;
 }
 
 .view.active {
@@ -978,12 +1003,23 @@ body.is-native .content {
     align-items: center;
     justify-content: center;
     gap: 4px;
-    padding: 8px;
-    font-size: 10px;
+    padding: 8px 4px;
+    font-size: 12px;
+    font-weight: 500;
     height: 100%;
     flex: 1;
     border-radius: 0;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
+}
+
+.nav-item:focus {
+    outline: none;
+}
+
+.nav-item:focus-visible {
+    outline: 2px solid var(--accent-work);
+    outline-offset: -3px;
+    border-radius: 10px;
 }
 
 .nav-item svg {
@@ -1562,7 +1598,7 @@ body.is-native .content {
 }
 
 .today-label {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-muted);
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -1606,7 +1642,7 @@ body.is-native .content {
     width: auto;
     height: auto;
     padding: 2px 6px;
-    font-size: 11px;
+    font-size: 12px;
     background: rgba(255, 107, 107, 0.1);
     border: 1px solid rgba(255, 107, 107, 0.2);
     border-radius: 6px;
@@ -1829,7 +1865,7 @@ body.is-native .content {
     cursor: pointer;
     box-shadow: 0 8px 30px rgba(16, 185, 129, 0.5);
     transition: all 0.2s ease;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     flex: unset;
 }
 
@@ -1894,7 +1930,7 @@ body.is-native .content {
     border-radius: 14px;
     color: #fff;
     font-size: 16px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     transition: border-color 0.2s, background 0.2s;
     outline: none;
     margin-bottom: 14px;
@@ -1943,7 +1979,7 @@ body.is-native .content {
     cursor: pointer;
     box-shadow: 0 6px 24px rgba(255, 107, 107, 0.45);
     transition: all 0.2s ease;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     flex: unset;
 }
 
@@ -2012,7 +2048,7 @@ body.is-native .content {
     cursor: pointer;
     transition: all 0.2s ease;
     margin-bottom: 12px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2072,7 +2108,7 @@ body.is-native .content {
 }
 
 .ai-steps-label {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     color: #a78bfa;
     letter-spacing: 1px;
@@ -2131,7 +2167,7 @@ body.is-native .content {
 }
 
 .ai-steps-hint {
-    font-size: 11px;
+    font-size: 12px;
     color: rgba(255, 255, 255, 0.3);
     text-align: center;
 }
@@ -2174,7 +2210,7 @@ body.is-native .content {
     border-radius: 10px;
     color: #fff;
     font-size: 13px;
-    font-family: 'Inter', monospace;
+    font-family: var(--font-sans);
     outline: none;
     transition: border-color 0.2s;
 }
@@ -2200,7 +2236,7 @@ body.is-native .content {
     cursor: pointer;
     transition: all 0.2s ease;
     white-space: nowrap;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     flex: unset;
 }
 
@@ -2325,7 +2361,7 @@ body.is-native .content {
     cursor: pointer;
     box-shadow: 0 6px 24px rgba(59, 130, 246, 0.5);
     transition: all 0.2s ease;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
 }
 
 .btn-flow-yes:hover {
@@ -2344,7 +2380,7 @@ body.is-native .content {
     border-radius: 16px;
     cursor: pointer;
     transition: all 0.2s ease;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
 }
 
 .btn-flow-no:hover {
@@ -2632,7 +2668,7 @@ body.is-native .content {
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     flex: unset;
 }
 
@@ -2708,8 +2744,8 @@ body.is-native .content {
    ================================================ */
 .rabbit-fab-wrap {
     position: absolute;
-    bottom: 24px;
-    right: 24px;
+    bottom: 18px;
+    right: 18px;
     z-index: 500;
     display: flex;
     flex-direction: column;
@@ -2724,18 +2760,19 @@ body.is-native .content {
 }
 
 .rabbit-fab-tip {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.55);
-    background: rgba(0, 0, 0, 0.5);
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(18, 20, 34, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     padding: 3px 10px;
     border-radius: 50px;
     white-space: nowrap;
     position: absolute;
-    bottom: 60px;
-    /* 버튼 위쪽으로 배치 */
-    left: 50%;
-    transform: translateX(-50%);
+    bottom: 52px;
+    right: 0;
+    left: auto;
+    transform: none;
     pointer-events: none;
     z-index: 500;
 }
@@ -2778,7 +2815,7 @@ body.is-native .content {
     height: 20px;
     background: #ef4444;
     border-radius: 50%;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     color: #fff;
     display: flex;
@@ -2820,7 +2857,7 @@ body.is-native .content {
     outline: none;
     color: var(--text-primary);
     font-size: 14px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     padding: 7px 0;
     min-width: 0;
 }
@@ -2895,7 +2932,7 @@ body.is-native .content {
 }
 
 .rabbit-item-time {
-    font-size: 11px;
+    font-size: 12px;
     color: rgba(255, 255, 255, 0.35);
     white-space: nowrap;
 }
@@ -2907,7 +2944,7 @@ body.is-native .content {
     background: rgba(239, 68, 68, 0.12);
     border: none;
     color: #f87171;
-    font-size: 11px;
+    font-size: 12px;
     cursor: pointer;
     flex: unset;
     transition: all 0.2s;
@@ -2935,7 +2972,7 @@ body.is-native .content {
     font-size: 13px;
     cursor: pointer;
     transition: all 0.2s;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     flex: unset;
 }
 
@@ -3042,7 +3079,7 @@ body.is-native .content {
     cursor: pointer;
     box-shadow: 0 6px 24px rgba(14, 165, 233, 0.5);
     transition: all 0.2s ease;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
 }
 
 .btn-flow-yes:hover {
@@ -3061,7 +3098,7 @@ body.is-native .content {
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
 }
 
 .btn-flow-no:hover {
@@ -3249,7 +3286,7 @@ body.is-native .content {
     cursor: pointer;
     box-shadow: 0 6px 28px rgba(249, 115, 22, 0.55);
     transition: all 0.2s ease;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     flex: unset;
     letter-spacing: -0.3px;
 }
@@ -3274,7 +3311,7 @@ body.is-native .content {
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     flex: unset;
 }
 

@@ -25,3 +25,14 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Signing & Secrets (NEVER commit keystores or Firebase service files)
+*.jks
+*.keystore
+*.p12
+keystore.properties
+google-services.json
+
+# Local audit artifacts
+.impeccable/
+.wrangler/

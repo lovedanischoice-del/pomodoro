@@ -34,6 +34,21 @@ function showDopamineMenu(onDone) {
         return;
     }
 
+    const contentEl = document.getElementById('dopamineContent');
+    if (contentEl && !document.getElementById('dopamineGrid')) {
+        contentEl.innerHTML = `
+            <div class="dopamine-header">
+                <div class="dopamine-title">🍱 휴식 에피타이저 고르기</div>
+                <div class="dopamine-subtitle">뺑수랑 같이 할 건강한 스낵 하나!</div>
+                <div class="dopamine-badge-wrap">
+                    🏅 <span id="dopamineBadgeCount">0</span>개 배지 획득 중
+                </div>
+            </div>
+            <div id="dopamineGrid" class="dopamine-grid"></div>
+            <button id="dopamineSkipBtn" class="btn-dopamine-skip">그냥 쉴게요 →</button>
+        `;
+    }
+
     const grid = document.getElementById('dopamineGrid');
     const skipBtn = document.getElementById('dopamineSkipBtn');
     const badgeEl = document.getElementById('dopamineBadgeCount');

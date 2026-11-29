@@ -35,6 +35,15 @@ function initTasks() {
         }
     }
 
+    function escapeTaskHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     function renderTasksList() {
         if (!todoListTasks) return;
 
@@ -56,7 +65,7 @@ function initTasks() {
                 <input type="checkbox" ${todo.completed ? 'checked' : ''} 
                        onchange="window.toggleTodoFromTasks(${todo.id})">
                 <div class="todo-main">
-                    <span class="todo-text">${todo.text}</span>
+                    <span class="todo-text">${escapeTaskHtml(todo.text)}</span>
                     <div class="task-pomodoro-row">
                         <span class="task-pomo-dots">${pomodoroDots}</span>
                         <button class="btn-pomo-add" onclick="window.addPomodoro(${todo.id})" title="뽀모도로 추가">+🍅</button>
@@ -316,9 +325,13 @@ function initSettings() {
         if (anonymousMode) anonymousMode.checked = settings.anonymousMode === true;
         if (autoJoinBodyDouble) autoJoinBodyDouble.checked = settings.autoJoinBodyDouble !== false;
 
-        // AI 쪼개기 팝업 토글 로드
-        const showMicroActionEl = document.getElementById('showMicroAction');
-        if (showMicroActionEl) showMicroActionEl.checked = settings.showMicroAction !== false;
+        // Flowmodoro 버튼 초기 상태 로드
+        const flowBtn = document.getElementById('flowmodoroToggleBtn');
+        if (flowBtn) {
+            const isFlowOn = settings.flowmodoroEnabled === true;
+            flowBtn.textContent = isFlowOn ? '⏱️ Flowmodoro ON' : '⏱️ Flowmodoro OFF';
+            flowBtn.classList.toggle('active', isFlowOn);
+        }
 
         // 창문 효과 토글 로드
         const windowEffectEl = document.getElementById('windowEffect');
@@ -326,23 +339,26 @@ function initSettings() {
 
         // 집중 보상 팝업 토글 로드
         const rewardPopupEl = document.getElementById('rewardPopup');
-        if (rewardPopupEl) rewardPopupEl.checked = settings.rewardPopup === true;
+        if (rewardPopupEl) rewardPopupEl.checked = settings.rewardPopup !== false;
 
         // 도파민 메뉴 토글 로드
         const dopamineMenuEl = document.getElementById('dopamineMenu');
-        if (dopamineMenuEl) dopamineMenuEl.checked = settings.dopamineMenu === true;
+        if (dopamineMenuEl) dopamineMenuEl.checked = settings.dopamineMenu !== false;
 
         // 벌떡 스트레칭 토글 로드
         const stretchMissionEl = document.getElementById('stretchMission');
-        if (stretchMissionEl) stretchMissionEl.checked = settings.stretchMission === true;
+        if (stretchMissionEl) stretchMissionEl.checked = settings.stretchMission !== false;
 
         // 1분 맛보기 토글 로드
         const oneMinTasteEl = document.getElementById('oneMinTaste');
-        if (oneMinTasteEl) oneMinTasteEl.checked = settings.oneMinTaste === true;
+        if (oneMinTasteEl) oneMinTasteEl.checked = settings.oneMinTaste !== false;
 
         // 할일 쪼개기 팝업 토글 로드
         const microActionEl = document.getElementById('microAction');
-        if (microActionEl) microActionEl.checked = settings.microAction === true;
+        if (microActionEl) {
+            const isMicroOn = settings.microAction !== undefined ? settings.microAction !== false : settings.showMicroAction !== false;
+            microActionEl.checked = isMicroOn;
+        }
 
         // Load initial button texts
         updateSoundDisplay('bgm', settings.bgmId || 'crackle');
@@ -422,7 +438,10 @@ function initSettings() {
 
         // 할일 쪼개기 팝업 토글 저장
         const microActionEl = document.getElementById('microAction');
-        if (microActionEl) settings.microAction = microActionEl.checked;
+        if (microActionEl) {
+            settings.microAction = microActionEl.checked;
+            settings.showMicroAction = microActionEl.checked;
+        }
 
         localStorage.setItem('settings', JSON.stringify(settings));
         applyTimerSettings(settings);
@@ -511,8 +530,19 @@ function initSettings() {
     if (anonymousMode) anonymousMode.addEventListener('change', saveSettings);
     if (autoJoinBodyDouble) autoJoinBodyDouble.addEventListener('change', saveSettings);
 
-    const showMicroActionEl = document.getElementById('showMicroAction');
-    if (showMicroActionEl) showMicroActionEl.addEventListener('change', saveSettings);
+    const windowEffectEl = document.getElementById('windowEffect');
+    const rewardPopupEl = document.getElementById('rewardPopup');
+    const dopamineMenuEl = document.getElementById('dopamineMenu');
+    const stretchMissionEl = document.getElementById('stretchMission');
+    const oneMinTasteEl = document.getElementById('oneMinTaste');
+    const microActionEl = document.getElementById('microAction');
+
+    if (windowEffectEl) windowEffectEl.addEventListener('change', saveSettings);
+    if (rewardPopupEl) rewardPopupEl.addEventListener('change', saveSettings);
+    if (dopamineMenuEl) dopamineMenuEl.addEventListener('change', saveSettings);
+    if (stretchMissionEl) stretchMissionEl.addEventListener('change', saveSettings);
+    if (oneMinTasteEl) oneMinTasteEl.addEventListener('change', saveSettings);
+    if (microActionEl) microActionEl.addEventListener('change', saveSettings);
 
     if (bgmBtn) {
         bgmBtn.addEventListener('click', () => openSoundModal('bgm'));
@@ -562,7 +592,7 @@ function initSettings() {
 
                 // const bgmId = bgmSelect?.value || 'fire';
                 const settings = JSON.parse(localStorage.getItem('settings') || '{}');
-                const bgmId = settings.bgmId || 'fire';
+                const bgmId = settings.bgmId || 'crackle';
                 const sound = window.SOUND_CONFIG?.bgm.find(s => s.id === bgmId);
                 if (sound) {
                     currentPreviewAudio = new Audio(sound.file);

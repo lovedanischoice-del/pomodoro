@@ -182,8 +182,12 @@ async function loadFromFirestore(uid) {
 }
 
 function googleLogin() {
+    if (window.Capacitor?.isNativePlatform()) {
+        alert('현재 앱 버전은 로그인 없이 모든 기능을 기기 내부 저장소로 바로 사용할 수 있습니다. 클라우드 동기화는 향후 업데이트에서 지원됩니다.');
+        return;
+    }
     if (!auth) {
-        console.error("Auth not initialized");
+        alert('현재 오프라인/로컬 모드로 실행 중입니다. 로그인 없이 모든 타이머·통계 기능을 사용할 수 있습니다.');
         return;
     }
     const provider = new firebase.auth.GoogleAuthProvider();
@@ -191,13 +195,15 @@ function googleLogin() {
         .then((result) => {
             console.log("로그인 성공:", result.user.displayName);
         }).catch((error) => {
-            console.error("로그인 실패:", error);
+            console.warn("로그인 안내:", error.code || error.message);
             if (error.code === 'auth/popup-blocked') {
                 alert('팝업이 차단됐습니다. 브라우저 설정에서 팝업을 허용해주세요.');
-            } else if (error.code === 'auth/cancelled-popup-request') {
+            } else if (error.code === 'auth/cancelled-popup-request' || error.code === 'auth/popup-closed-by-user') {
                 // 사용자가 직접 닫음, 무시
+            } else if (error.code === 'auth/operation-not-supported-in-this-environment' || error.code === 'auth/unauthorized-domain') {
+                alert('현재 환경에서는 로컬 저장 모드로 동작합니다. 로그인 없이 모든 핵심 기능을 이용하실 수 있습니다.');
             } else {
-                alert('로그인 실패: ' + error.message);
+                alert('일시적으로 로그인할 수 없습니다. 로컬 저장 모드로 계속 이용하실 수 있습니다.');
             }
         });
 }

@@ -4,7 +4,9 @@
   "description": "장작 타는 소리와 함께하는 몰입형 포모도로 타이머",
   "main": "main.js",
   "scripts": {
-    "build": "vite build",  
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node -e \"const fs=require('fs'),p=require('path'),cp=require('child_process'); for(const f of fs.readdirSync('www').filter(x=>x.endsWith('.js'))) cp.execFileSync(process.execPath,['--check',p.join('www',f)]); console.log('All JS syntax OK');\"",
     "sync": "npx cap sync android",
     "open:android": "npx cap open android",
     "run:android": "npx cap run android",
@@ -23,5 +25,8 @@
     "@capacitor/android": "^8.0.1",
     "@capacitor/cli": "^8.0.1",
     "@capacitor/core": "^8.0.1"
+  },
+  "devDependencies": {
+    "vite": "^8.3.5"
   }
 }

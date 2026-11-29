@@ -406,6 +406,7 @@ function initNavigation() {
             });
 
             targetView.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'instant' });
             setTimeout(() => {
                 targetView.classList.add('active');
             }, 10);

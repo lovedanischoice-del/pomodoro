@@ -95,7 +95,7 @@
 }
 
 .lb-my-rank-label {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     color: rgba(99, 102, 241, 0.9);
     letter-spacing: 1.2px;
@@ -116,9 +116,10 @@
 }
 
 #myRankValue {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-display, 'Outfit', sans-serif);
     font-size: 36px;
     font-weight: 800;
+    font-variant-numeric: tabular-nums;
     color: white;
     letter-spacing: -1px;
     line-height: 1;
@@ -129,7 +130,7 @@
 .lb-section-header {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
     position: relative;
     margin-bottom: 12px;
 }
@@ -142,22 +143,27 @@
 }
 
 .lb-refresh-btn {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    background: none;
-    border: none;
-    color: var(--text-muted);
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--text-secondary);
     cursor: pointer;
     padding: 0;
-    font-size: 18px;
+    font-size: 16px;
     transition: all 0.2s;
     line-height: 1;
 }
 
 .lb-refresh-btn:hover {
     color: var(--text-primary);
-    transform: translateX(-50%) rotate(180deg);
+    background: rgba(255, 255, 255, 0.12);
+    transform: rotate(180deg);
 }
 
 /* 리더보드 리스트 */
@@ -321,7 +327,7 @@
 .lb-me-badge {
     background: linear-gradient(135deg, #6366f1, #a55eea);
     color: white;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     padding: 1px 6px;
     border-radius: 6px;

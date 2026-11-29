@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개인정보처리방침 — 빵모도로 (Bbangmodoro)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+            --font-display: 'Outfit', 'Pretendard Variable', sans-serif;
+            --bg-page: #181a28;
+            --bg-surface: #242738;
+            --border-subtle: rgba(255, 255, 255, 0.12);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --accent: #ff7b6b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.75;
+            padding: 32px 16px 56px;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 36px 28px;
+        }
+        header {
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+        h1 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+        .meta {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 28px;
+            margin-bottom: 10px;
+        }
+        p, li {
+            font-size: 15px;
+            color: var(--text-secondary);
+            max-width: 65ch;
+        }
+        ul {
+            padding-left: 20px;
+            margin-top: 6px;
+        }
+        li { margin-bottom: 6px; }
+        .actions {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        a.back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: #ff6b6b;
+            color: #14141c;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        a.back-link:hover { opacity: 0.92; }
+        a.text-link {
+            color: var(--accent);
+            text-underline-offset: 3px;
+        }
+        @media (max-width: 480px) {
+            main { padding: 24px 18px; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>빵모도로 (Bbangmodoro) 개인정보처리방침</h1>
+            <p class="meta">시행일: 2026년 11월 27일 · 앱 패키지: com.bbangmodoro.app</p>
+        </header>
+
+        <section>
+            <h2>1. 개요</h2>
+            <p>빵모도로(Bbangmodoro, 이하 "앱")는 사용자의 개인정보를 소중히 여기며, 관련 법령 및 Google Play 사용자 데이터 정책을 준수합니다. 본 앱은 기본적으로 <strong>회원가입이나 로그인 없이 기기 내부 저장소(LocalStorage)</strong>만으로 모든 핵심 타이머·할 일·통계·사운드 기능을 사용할 수 있습니다.</p>
+        </section>
+
+        <section>
+            <h2>2. 수집하는 정보 및 이용 목적</h2>
+            <ul>
+                <li><strong>기기 내 로컬 데이터 (서버 전송 없음)</strong>: 타이머 설정, 할 일 목록, 집중 세션 기록, 연속 스트릭, 빵 컬렉션, 토끼굴 메모는 사용자 기기 내부에만 저장됩니다.</li>
+                <li><strong>선택적 클라우드 동기화 및 리더보드 (사용자가 Google 로그인을 선택한 경우에 한함)</strong>: Firebase Authentication 및 Cloud Firestore를 통해 사용자 식별자(UID), 표시 이름(닉네임), 프로필 사진 URL, 집중 시간 통계(주간/월간/누적) 및 바디더블링 참여 상태를 저장·표시합니다.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. 제3자 제공 및 외부 서비스</h2>
+            <p>본 앱은 사용자의 개인정보를 제3자에게 판매하거나 광고 목적으로 제공하지 않습니다. 선택적 로그인·동기화 기능에 한해 Google Firebase(Authentication, Cloud Firestore) 인프라를 사용하며, 관련 데이터는 Google의 보안 및 개인정보 보호 정책에 따라 암호화되어 전송됩니다.</p>
+        </section>
+
+        <section>
+            <h2>4. 보유 기간 및 삭제 방법</h2>
+            <ul>
+                <li><strong>로컬 데이터</strong>: 앱 내 <em>설정 &gt; 모든 데이터 초기화(Clear All Data)</em> 또는 앱 삭제 시 즉시 영구 삭제됩니다.</li>
+                <li><strong>클라우드 데이터</strong>: 사용자가 로그아웃하거나 계정·데이터 삭제를 요청하는 경우 지체 없이 파기합니다.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>5. 아동의 개인정보 보호</h2>
+            <p>본 앱은 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+        </section>
+
+        <section>
+            <h2>6. 문의 및 데이터 삭제 요청</h2>
+            <p>개인정보 보호 관련 문의 또는 클라우드 데이터 삭제 요청은 아래 이메일로 연락해 주세요.</p>
+            <p style="margin-top: 8px;"><strong>이메일:</strong> <a class="text-link" href="mailto:support@bbangmodoro.app">support@bbangmodoro.app</a> <em>(출시 전 실제 운영 이메일로 교체하세요)</em></p>
+        </section>
+
+        <section>
+            <h2>7. Privacy Policy Summary (English)</h2>
+            <p>Bbangmodoro works offline-first and stores timer settings, tasks, focus logs, and sound preferences locally on your device. Only if you voluntarily sign in with Google does the app use Firebase Authentication and Cloud Firestore to sync your nickname, profile photo URL, and focus time statistics for optional leaderboard and body-doubling features. We do not sell personal data or display third-party ads. You can erase all local data anytime in Settings, or request cloud account deletion via email.</p>
+        </section>
+
+        <div class="actions">
+            <a class="back-link" href="./index.html">← 앱으로 돌아가기</a>
+        </div>
+    </main>
+</body>
+</html>

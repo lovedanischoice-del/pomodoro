@@ -46,6 +46,12 @@ function initCozyMode() {
         });
     }
 
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && panel && !panel.classList.contains('hidden')) {
+            closeCozyPanel(panel);
+        }
+    });
+
     if (rainSlider) {
         rainSlider.addEventListener('input', (e) => {
             setRainVolume(parseFloat(e.target.value));

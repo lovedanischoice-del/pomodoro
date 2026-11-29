@@ -20,8 +20,12 @@
     <link rel="stylesheet" href="share-card.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@300;500;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         rel="stylesheet">
     <!-- i18n: 다국어 지원 (가장 먼저 로드) -->
     <script src="i18n.js"></script>
@@ -58,17 +62,17 @@
                 <div class="onboarding-features">
                     <div class="feature-item">
                         <span class="feature-icon">⏱️</span>
-                        <h3>포모도로 타이머</h3>
+                        <h2>포모도로 타이머</h2>
                         <p>20분 집중 + 5분 휴식</p>
                     </div>
                     <div class="feature-item">
                         <span class="feature-icon">🔥</span>
-                        <h3>장작 소리</h3>
+                        <h2>장작 소리</h2>
                         <p>몰입을 돕는 배경음</p>
                     </div>
                     <div class="feature-item">
                         <span class="feature-icon">✅</span>
-                        <h3>할 일 관리</h3>
+                        <h2>할 일 관리</h2>
                         <p>간편한 투두 리스트</p>
                     </div>
                 </div>
@@ -95,17 +99,17 @@
                 <div class="onboarding-features">
                     <div class="feature-item">
                         <span class="feature-icon">🔥</span>
-                        <h3>모닥불</h3>
+                        <h2>모닥불</h2>
                         <p>따뜻한 장작 소리</p>
                     </div>
                     <div class="feature-item">
                         <span class="feature-icon">🌧️</span>
-                        <h3>빗소리</h3>
+                        <h2>빗소리</h2>
                         <p>차분한 빗소리</p>
                     </div>
                     <div class="feature-item">
                         <span class="feature-icon">📚</span>
-                        <h3>도서관</h3>
+                        <h2>도서관</h2>
                         <p>조용한 공간음</p>
                     </div>
                 </div>
@@ -132,17 +136,17 @@
                 <div class="onboarding-features">
                     <div class="feature-item">
                         <span class="feature-icon">🍅</span>
-                        <h3>뽀모도로 카운터</h3>
+                        <h2>뽀모도로 카운터</h2>
                         <p>4세션마다 긴 휴식</p>
                     </div>
                     <div class="feature-item">
                         <span class="feature-icon">🔥</span>
-                        <h3>연속 스트릭</h3>
+                        <h2>연속 스트릭</h2>
                         <p>매일 사용하면 불꽃 증가</p>
                     </div>
                     <div class="feature-item">
                         <span class="feature-icon">🎯</span>
-                        <h3>하루 목표</h3>
+                        <h2>하루 목표</h2>
                         <p>목표 달성 시 축하 애니메이션</p>
                     </div>
                 </div>
@@ -535,7 +539,7 @@
                             <span style="font-size:0.75rem; opacity:0.6;">집중/휴식 완료 후 보상 팝업 표시 (5초 자동 닫힘)</span>
                         </div>
                         <label class="toggle">
-                            <input type="checkbox" id="rewardPopup">
+                            <input type="checkbox" id="rewardPopup" checked>
                             <span class="toggle-slider"></span>
                         </label>
                     </div>
@@ -546,7 +550,7 @@
                             <span style="font-size:0.75rem; opacity:0.6;">휴식 시작 시 건강한 활동 선택 팝업 (15초 자동 스킵)</span>
                         </div>
                         <label class="toggle">
-                            <input type="checkbox" id="dopamineMenu">
+                            <input type="checkbox" id="dopamineMenu" checked>
                             <span class="toggle-slider"></span>
                         </label>
                     </div>
@@ -557,7 +561,7 @@
                             <span style="font-size:0.75rem; opacity:0.6;">집중 완료 후 5초 기립 미션 표시</span>
                         </div>
                         <label class="toggle">
-                            <input type="checkbox" id="stretchMission">
+                            <input type="checkbox" id="stretchMission" checked>
                             <span class="toggle-slider"></span>
                         </label>
                     </div>
@@ -568,7 +572,7 @@
                             <span style="font-size:0.75rem; opacity:0.6;">벌떡 스트레칭 후 1분 미니 세션 제안</span>
                         </div>
                         <label class="toggle">
-                            <input type="checkbox" id="oneMinTaste">
+                            <input type="checkbox" id="oneMinTaste" checked>
                             <span class="toggle-slider"></span>
                         </label>
                     </div>
@@ -579,7 +583,7 @@
                             <span style="font-size:0.75rem; opacity:0.6;">집중 시작 전 지금 할 일을 한 가지 선언하는 팝업</span>
                         </div>
                         <label class="toggle">
-                            <input type="checkbox" id="microAction">
+                            <input type="checkbox" id="microAction" checked>
                             <span class="toggle-slider"></span>
                         </label>
                     </div>
@@ -746,14 +750,7 @@
                     </div>
                     -->
 
-                    <!-- AI 쪼개기 팝업 on/off -->
-                    <div class="setting-item">
-                        <label for="showMicroAction" style="flex:1;">⚡ 시작 시 AI 할일 쪼개기 팝업</label>
-                        <label class="toggle">
-                            <input type="checkbox" id="showMicroAction">
-                            <span class="toggle-slider"></span>
-                        </label>
-                    </div>
+                    <!-- AI 쪼개기 팝업 on/off (세션 기능 섹션의 microAction으로 통합됨) -->
 
                     <div class="setting-item">
                         <button class="btn-setting btn-danger" id="clearAllData">
@@ -773,8 +770,8 @@
                 <section class="settings-section">
                     <h3 class="section-title" data-i18n="settings.language">🌐 언어 / Language</h3>
                     <div class="lang-selector">
-                        <button class="lang-btn active" data-lang="ko">🇰🇷 한국어</button>
-                        <button class="lang-btn" data-lang="en">🇺🇸 English</button>
+                        <button class="lang-btn active" data-lang="ko"><span class="lang-code">KO</span> 한국어</button>
+                        <button class="lang-btn" data-lang="en"><span class="lang-code">EN</span> English</button>
                     </div>
                 </section>
 
@@ -786,6 +783,7 @@
                         <p>Version 1.0.0</p>
                         <p id="buildTimestamp">Updated: Loading...</p>
                         <p data-i18n="settings.aboutDesc">장작 소리와 함께하는 몰입형 포모도로 타이머</p>
+                        <p style="margin-top: 8px;"><a href="./privacy.html" style="color: var(--accent-work); text-underline-offset: 3px;">개인정보처리방침 (Privacy Policy)</a></p>
                         <p class="copyright">© 2026 Bbangmodoro</p>
                     </div>
                 </section>
@@ -1120,7 +1118,7 @@
 
     <!-- Sound Config -->
     <script src="sounds.js"></script>
-    <script src="weather-buddy.js"></script>
+
     <script src="body-double.js"></script>
     <script src="body-double-firebase.js"></script>
     <script src="main.js"></script>
