@@ -1,5 +1,5 @@
 // 캐시 이름 설정 (앱 업데이트 시 버전을 변경하세요)
-const CACHE_NAME = 'bbangmodoro-v5';
+const CACHE_NAME = 'bbangmodoro-v6';
 const ASSETS_TO_CACHE = [
     '/',
     '/index.html',

@@ -314,6 +314,13 @@
     color: var(--text-primary);
 }
 
+@media (max-width: 480px) {
+    .bottom-nav {
+        height: calc(64px + env(safe-area-inset-bottom));
+        padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+    }
+}
+
 /* 반응형 */
 @media (max-width: 480px) {
     .stats-title {
